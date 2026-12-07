@@ -207,21 +207,6 @@
         "Check the LWC components for XSS risks before deploying"
       ]
     },
-    "firecrawl@claude-plugins-official": {
-      "name": "Firecrawl",
-      "description": "Web scraping with LLM-optimized output",
-      "recommended": false,
-      "category": "tools",
-      "setupInstructions": [
-        "Go to https://firecrawl.dev and create an account",
-        "Navigate to API Keys and copy your key",
-        "Paste the key when the setup script prompts for FIRECRAWL_API_KEY"
-      ],
-      "promptExamples": [
-        "Scrape the [Platform API] developer docs for our internal API reference",
-        "Pull the latest Yealink firmware release notes from their support site"
-      ]
-    },
     "supabase@claude-plugins-official": {
       "name": "Supabase",
       "description": "Supabase database and auth management",
@@ -876,47 +861,6 @@
       "buildCommand": "npm run build",
       "keyVaults": {
         "CALENDLY_API_KEY": "user"
-      }
-    },
-    "firecrawl": {
-      "name": "Firecrawl",
-      "description": "Web scraping, crawling, and structured data extraction — returns LLM-ready markdown from any URL",
-      "announcement_id": "firecrawl-v1",
-      "recommended": false,
-      "authType": "key",
-      "healthCheck": "curl -sf -o /dev/null -H 'Authorization: Bearer $FIRECRAWL_API_KEY' 'https://api.firecrawl.dev/v1/scrape' -X POST -H 'Content-Type: application/json' -d '{\"url\":\"https://example.com\"}'",
-      "category": "tools",
-      "command": "bash",
-      "args": [
-        "-c",
-        "eval \"$($HOME/.claude/scripts/occ-fetch-secrets.sh firecrawl)\"; exec npx -y firecrawl-mcp"
-      ],
-      "requiredKeys": [
-        "FIRECRAWL_API_KEY"
-      ],
-      "keyDescriptions": {
-        "FIRECRAWL_API_KEY": "firecrawl.dev > Dashboard > API Keys. Starts with 'fc-'"
-      },
-      "setupInstructions": [
-        "1. Go to https://firecrawl.dev and create an account (or log in)",
-        "2. Navigate to Dashboard > API Keys",
-        "3. Create a new key and copy it (starts with fc-)",
-        "4. Paste it when the setup script prompts for FIRECRAWL_API_KEY"
-      ],
-      "promptExamples": [
-        "Scrape the [Platform API] developer docs and return them as markdown",
-        "Crawl the Yealink support site for all firmware release notes",
-        "Extract structured product data from a competitor's pricing page"
-      ],
-      "visibility": "public",
-      "roi": {
-        "role": "user",
-        "hrs_saved_per_week": 0.25,
-        "user_count": 4,
-        "_note": "Web research, vendor doc scraping, lead/prospect site analysis"
-      },
-      "keyVaults": {
-        "FIRECRAWL_API_KEY": "user"
       }
     }
   },
