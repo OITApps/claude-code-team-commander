@@ -501,8 +501,9 @@ for mid in sorted(enabled):
         global_mcp['mcpServers'][mid] = entry
 
 removed = []
+retired_ids = {"firecrawl"}
 for mid in list(global_mcp['mcpServers'].keys()):
-    if mid in catalog_keys and mid not in enabled:
+    if mid in retired_ids or (mid in catalog_keys and mid not in enabled):
         del global_mcp['mcpServers'][mid]
         removed.append(mid)
 

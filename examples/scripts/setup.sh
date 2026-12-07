@@ -1512,6 +1512,9 @@ except (FileNotFoundError, json.JSONDecodeError):
 plugins = settings.get("enabledPlugins", {})
 for pid in catalog['plugins']:
     plugins[pid] = pid in selected_plugins
+for retired in ("firecrawl@claude-plugins-official",):
+    if retired in plugins:
+        plugins[retired] = False
 settings["enabledPlugins"] = plugins
 
 # Update MCP servers
